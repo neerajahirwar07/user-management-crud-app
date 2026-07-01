@@ -1,3 +1,4 @@
+
 const { faker } = require('@faker-js/faker');  // genrate random fake data 
 const express=require("express");
 const app=express();
@@ -6,6 +7,7 @@ const ejs=require("ejs");
 const renid=require("uuid");
 const path=require("path");
 const  mysql = require('mysql2');
+require("dotenv").config();
 const methodOverride=require("method-override");
 
 app.use(express.urlencoded({extended:true}));
@@ -16,11 +18,11 @@ app.set("view engine", "ejs");
 app.set("views",path.join(__dirname,"/views"));
 
 
-const connection =  mysql.createConnection({
-  host: 'localhost',
-  user: 'root',
-  database:'collage_app',
-  password: 'Neeraj@6268',
+const connection = mysql.createConnection({
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  database: process.env.DB_NAME,
+  password: process.env.DB_PASSWORD,
 });
 
   let  getRandomUser=()=> {
